@@ -404,7 +404,7 @@
     if (!feed) return;
     feed.textContent = "";
 
-    var items = Array.prototype.slice.call(state.orders.values());
+    var items = Array.from(state.orders.values());
     items.sort(function (a, b) {
       var ka = (a.created_at || "") + "|" + String(a.turn_index || 0);
       var kb = (b.created_at || "") + "|" + String(b.turn_index || 0);
@@ -509,8 +509,8 @@
     row.appendChild(el("div", "avatar", opts.mine ? "나" : opts.source === "pickle" ? "피" : "뮤"));
     var body = el("div", "msg-body");
     body.appendChild(el("div", "name", opts.name));
-    var bubble = el("div", "bubble");
-    bubble.appendChild(el("p", null, opts.text));
+    var bubble = el("div", "bubble" + (opts.waiting ? " waiting" : ""));
+    if (opts.text) bubble.appendChild(el("p", null, opts.text));
     if (opts.waiting) bubble.appendChild(el("span", "typing", "답변 대기 중…"));
     body.appendChild(bubble);
     row.appendChild(body);
@@ -590,7 +590,7 @@
           mine: false,
           source: item.source,
           name: sourceLabel(item.source),
-          text: "…",
+          text: "",
           waiting: true
         });
       }

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111114" />
+    <title>AI 비서실</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <!-- 로그인 -->
+    <section id="login-screen" class="screen login">
+      <div class="login-card">
+        <div class="login-emoji">🏢</div>
+        <h1>AI 비서실</h1>
+        <p class="lead">피클 AI와 메타 뮤즈가 같은 방에서 답합니다.<br />자동 회의는 4·6·8턴 중에 고르세요.</p>
+        <div id="gsi-button" class="gsi"></div>
+        <p id="login-note" class="note"></p>
+      </div>
+    </section>
+
+    <!-- 앱 -->
+    <section id="app-screen" class="screen app hidden">
+      <header class="topbar">
+        <div class="brand">🏢 AI 비서실</div>
+        <div class="who">
+          <span id="who-email" class="email"></span>
+          <button id="logout" type="button" class="ghost small">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="화면 전환">
+        <button type="button" class="tab active" data-tab="orders">📋 비서실 지시</button>
+        <button type="button" class="tab" data-tab="room">💬 에이전트 채팅방</button>
+      </nav>
+
+      <main class="main">
+        <!-- 비서실 지시 -->
+        <section id="tab-orders" class="panel">
+          <div class="targets" role="radiogroup" aria-label="대상 선택">
+            <label class="chip">
+              <input type="radio" name="target" value="pickle" checked />
+              <span>🥒 피클 AI</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="target" value="web" />
+              <span>🎨 메타 뮤즈</span>
+            </label>
+          </div>
+
+          <form id="order-form" class="composer-orders">
+            <textarea
+              id="order-input"
+              rows="3"
+              placeholder="한 가지만 물어보세요. 25초마다 답을 확인합니다."
+              maxlength="4000"
+            ></textarea>
+            <button type="submit" class="send">보내기</button>
+          </form>
+          <p class="hint">답변은 25초마다 확인하고, 화면에 뜨면 바로 확인 처리합니다.</p>
+
+          <div id="order-feed" class="order-feed"></div>
+        </section>
+
+        <!-- 에이전트 채팅방 -->
+        <section id="tab-room" class="panel room hidden">
+          <div class="room-toolbar">
+            <span id="room-status" class="room-status">28초마다 새로 받아옵니다</span>
+            <button id="toggle-tidy" type="button" class="ghost small">🧹정리</button>
+          </div>
+
+          <div id="room-feed" class="chat" aria-live="polite"></div>
+
+          <form id="room-form" class="composer-room">
+            <div class="mode-row">
+              <div class="mode-switch" role="group" aria-label="보내기 방식">
+                <button type="button" class="mode active" data-mode="single">💬 1회 질문</button>
+                <button type="button" class="mode" data-mode="meeting">🤝 자동 회의</button>
+              </div>
+              <div id="turn-pills" class="pills hidden" role="group" aria-label="회의 턴 수">
+                <button type="button" class="pill active" data-turns="4">4턴</button>
+                <button type="button" class="pill" data-turns="6">6턴</button>
+                <button type="button" class="pill" data-turns="8">8턴</button>
+              </div>
+            </div>
+            <div class="input-row">
+              <textarea id="room-input" rows="1" placeholder="메시지를 입력하세요" maxlength="4000"></textarea>
+              <button type="submit" class="send">보내기</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </section>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
